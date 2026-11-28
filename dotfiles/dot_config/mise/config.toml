@@ -1,3 +1,6 @@
 [env]
 HK_MISE = true
 REGISTRY_AUTH_FILE = "$HOME/.config/containers/auth.json"
+
+[settings.shims]
+exclude = ["uv"]
