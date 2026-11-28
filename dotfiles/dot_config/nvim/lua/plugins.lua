@@ -124,7 +124,6 @@ return {
       end)
     end,
   },
-  -- nvim -c 'CodeDiff --exit-on-close origin/main...HEAD'
   {
     "esmuellert/codediff.nvim",
     cmd = "CodeDiff",
