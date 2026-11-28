@@ -102,7 +102,9 @@ event = prepare-commit-msg
 
 [diff]
 tool = codediff
+
 [difftool "codediff"]
 cmd = nvim \"$LOCAL\" \"$REMOTE\" +\"CodeDiff --exit-on-close file $LOCAL $REMOTE\"
+
 [difftool]
 prompt = false
