@@ -233,6 +233,13 @@ return {
       })
       vim.lsp.enable("lua_ls")
 
+      vim.lsp.config("mise", {
+        cmd = { "mise", "lsp" },
+        filetypes = { "toml" },
+        root_markers = { "mise.toml", "mise.local.toml" },
+      })
+      vim.lsp.enable("mise")
+
       if vim.fn.executable("nixd") == 1 then
         vim.lsp.config("nixd", {
           settings = {
@@ -267,7 +274,22 @@ return {
       if vim.fn.executable("tailwindcss-language-server") == 1 then
         vim.lsp.enable("tailwindcss")
       end
+
+      vim.lsp.config("tombi", {
+        on_attach = function(client, bufnr)
+          ---@type table excluded
+          local excluded = vim.lsp.config["mise"].root_markers
+          local fn = vim.api.nvim_buf_get_name(bufnr)
+          for _, ex in ipairs(excluded) do
+            if string.find(fn, ex) then
+              client:stop()
+              return
+            end
+          end
+        end,
+      })
       vim.lsp.enable("tombi")
+
       vim.lsp.enable("tinymist")
       vim.lsp.enable("ts_ls")
       vim.lsp.enable("vimls")
