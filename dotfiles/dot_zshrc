@@ -129,7 +129,12 @@ fi
 
 # cd to repo and open nvim
 function cdp() {
-  cd $(fd --type=d --hidden --no-ignore ".git" --exclude node_modules --exclude tmp --absolute-path "$HOME/Projects" | grep ".git/" | sd "/.git/" "" | fzf) && nvim
+  dir=$(fd --type=d --hidden --no-ignore ".git" \
+    --exclude node_modules --exclude tmp --absolute-path "$HOME/Projects" |
+    grep ".git/" | sd "/.git/" "" | fzf) || return
+
+  [[ -z "$dir" ]] && return
+  cd -- "$dir" && nvim
 }
 
 ## tools
