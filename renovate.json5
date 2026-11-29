@@ -3,12 +3,17 @@
   "branchPrefix": "renovate/",
   "gitAuthor": "Renovate Bot <bot@renovateapp.com>",
   "forkProcessing": "disabled",
-  "extends": [":semanticCommitScopeDisabled"],
+  "extends": [
+    ":semanticCommitScopeDisabled"
+  ],
   "commitMessageAction": "update",
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": [".*\\.sh", ".*\\.tmpl"],
+      "managerFilePatterns": [
+        ".*\\.sh",
+        ".*\\.tmpl"
+      ],
       // https://regex101.com/r/AxTOhn/1
       "matchStrings": [
         "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)( versioning=(?<versioning>.*?))?\\s\\S+?=(?<currentValue>\\S+)"
@@ -16,7 +21,9 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": [".*\\.container$"],
+      "managerFilePatterns": [
+        ".*\\.container$"
+      ],
       // https://regex101.com/r/1ysnFY/1
       "matchStrings": [
         "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)( versioning=(?<versioning>.*?))?\\s\\S+?=.+:(?<currentValue>\\S+)"
@@ -24,7 +31,9 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["hk\\.pkl"],
+      "managerFilePatterns": [
+        "hk\\.pkl"
+      ],
       "matchStrings": [
         "package://github\\.com/(?<depName>jdx/hk)/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/hk@\\d+\\.\\d+\\.\\d+#"
       ],
@@ -46,7 +55,8 @@
     },
     {
       "matchPackageNames": [
-        "jdx/hk"
+        "jdx/hk",
+        "jdx/mise-action"
       ],
       "matchUpdateTypes": [
         "minor",
