@@ -55,6 +55,13 @@
     },
     {
       "matchPackageNames": [
+        "hk",
+        "jdx/hk"
+      ],
+      "groupName": "hk"
+    },
+    {
+      "matchPackageNames": [
         "jdx/hk",
         "jdx/mise-action"
       ],
