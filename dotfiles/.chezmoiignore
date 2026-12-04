@@ -7,7 +7,7 @@
 .local/share/applications/io.neovim.nvim.desktop
 {{- end }}
 {{- if not (eq .chezmoi.hostname "maxwell") }}
-.config/DankMaterialShell/monitors.json
+.config/dms/monitors.json
 {{- end }}
 {{- if (eq (env "XDG_CURRENT_DESKTOP") "niri") }}
 .config/autostart/ksshaskpass.sh.desktop
@@ -24,7 +24,7 @@
 .local/share/org.kde.syntax-highlighting
 {{- else if (eq (env "XDG_CURRENT_DESKTOP") "kde") }}
 .config/environment.d/90-dms.conf
-.config/DankMaterialShell
+.config/dms
 .config/mimeapps.list
 .config/niri
 .config/ghostty
