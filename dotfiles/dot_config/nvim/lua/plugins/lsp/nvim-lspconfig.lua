@@ -124,7 +124,16 @@ return {
         dependencies = {
           "nvim-treesitter/nvim-treesitter",
         },
-        opts = {},
+        config = function()
+          vim.api.nvim_create_augroup("otter_embed", { clear = true })
+          vim.api.nvim_create_autocmd({ "FileType" }, {
+            pattern = { "markdown", "toml" },
+            group = "otter_embed",
+            callback = function()
+              require("otter").activate()
+            end,
+          })
+        end,
       },
       {
         "Aietes/esp32.nvim",
