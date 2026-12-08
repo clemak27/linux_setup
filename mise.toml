@@ -1,5 +1,5 @@
 [tools]
-hk = "2.15.0"
+hk = "2.16.0"
 jactionlint = "2.7.1"
 yamllint = "1.38.0"
 
