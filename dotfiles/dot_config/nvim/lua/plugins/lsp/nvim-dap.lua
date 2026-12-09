@@ -5,38 +5,44 @@ return {
     dependencies = {
       "leoluz/nvim-dap-go",
       "mxsdev/nvim-dap-vscode-js",
-      "theHamsta/nvim-dap-virtual-text",
-      "rcarriga/nvim-dap-ui",
-      "nvim-neotest/nvim-nio",
+      "igorlfs/nvim-dap-view",
     },
-    ft = { "go", "java" },
+    ft = { "go", "java" }, -- rust is setup with rustaceanvim
     config = function()
-      require("nvim-dap-virtual-text").setup({})
-      require("dapui").setup()
+      local dap, dapview = require("dap"), require("dap-view")
+      dapview.setup({
+        winbar = {
+          custom_sections = {},
+          controls = {
+            enabled = true,
+          },
+        },
+        virtual_text = {
+          enabled = true,
+        },
+        switchbuf = "usetab,uselast",
+        auto_toggle = false,
+        follow_tab = false,
+      })
 
-      local dap, dapui = require("dap"), require("dapui")
-      dap.listeners.before.attach.dapui_config = function()
-        dapui.open()
+      dap.listeners.before.attach.dapview_config = function()
+        dapview.open()
         require("nvim-tree.view").close()
         require("overseer").close()
       end
-      dap.listeners.before.launch.dapui_config = function()
-        dapui.open()
+      dap.listeners.before.launch.dapview_config = function()
+        dapview.open()
         require("nvim-tree.view").close()
         require("overseer").close()
       end
-      dap.listeners.before.event_terminated.dapui_config = function()
-        dapui.close()
+      dap.listeners.before.event_terminated.dapview_config = function()
+        dapview.close(true)
       end
-      dap.listeners.before.event_exited.dapui_config = function()
-        dapui.close()
+      dap.listeners.before.event_exited.dapview_config = function()
+        dapview.close(true)
       end
 
       dap.defaults.fallback.switchbuf = "useopen,uselast"
-
-      vim.api.nvim_create_user_command("DapUIClose", function()
-        dapui.close()
-      end, {})
 
       -- go
       require("dap-go").setup()
@@ -66,14 +72,6 @@ return {
           port = 5005,
         },
       }
-
-      -- dont display separate repl buffer
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = "dap-repl",
-        callback = function(args)
-          vim.api.nvim_buf_set_option(args.buf, "buflisted", false)
-        end,
-      })
 
       -- custom signs
       vim.fn.sign_define("DapBreakpoint", { text = "", texthl = "DapBreakpointColor", linehl = "", numhl = "" })
