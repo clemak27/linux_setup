@@ -14,7 +14,7 @@ return {
       require("mason-tool-installer").setup({
         ensure_installed = {
           -- java
-          "jdtls",
+          { "jdtls", version = "1.63.0" }, -- 1.64.0 404s?
           "gradle-language-server",
           "java-debug-adapter",
           "java-test",
