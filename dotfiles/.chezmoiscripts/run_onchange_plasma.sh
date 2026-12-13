@@ -19,7 +19,7 @@ kwriteconfig6 --file "$config_dir/dolphinrc" --group "KFileDialog Settings" --ke
 
 kwriteconfig6 --file "$config_dir/kcminputrc" --group "Mouse" --key "cursorTheme" "breeze_cursors"
 
-kwriteconfig6 --file "$config_dir/kdeglobals" --group "General" --key "AccentColor" "195, 196, 228" #c3c4e4
+kwriteconfig6 --file "$config_dir/kdeglobals" --group "General" --key "AccentColor" "179, 201, 223" #b3c9df
 kwriteconfig6 --file "$config_dir/kdeglobals" --group "General" --key "ColorScheme" "BlackBreeze"
 kwriteconfig6 --file "$config_dir/kdeglobals" --group "General" --key "TerminalApplication" "/usr/bin/ghostty --gtk-single-instance=true"
 kwriteconfig6 --file "$config_dir/kdeglobals" --group "General" --key "TerminalService" "com.mitchellh.ghostty.desktop"
