@@ -1,5 +1,5 @@
 [Container]
-Image=docker.io/syncthing/syncthing:latest
+Image=docker.io/syncthing/syncthing:2
 AutoUpdate=registry
 Network=host
 Volume=%h:%h
