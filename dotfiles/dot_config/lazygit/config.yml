@@ -14,3 +14,6 @@ gui:
       - blue
     selectedLineBgColor:
       - "#45475a"
+update:
+  method: never
+  days: 0
