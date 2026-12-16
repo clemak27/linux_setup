@@ -286,15 +286,30 @@ return {
       end
 
       vim.lsp.config("tombi", {
-        on_attach = function(client, bufnr)
-          ---@type table excluded
-          local excluded = vim.lsp.config["mise"].root_markers
-          local fn = vim.api.nvim_buf_get_name(bufnr)
-          for _, ex in ipairs(excluded) do
-            if string.find(fn, ex) then
-              client:stop()
+        root_dir = function(bufnr, on_dir)
+          local name = vim.fs.basename(vim.api.nvim_buf_get_name(bufnr))
+
+          -- ignore mise files
+          if name == "mise.toml" or name == "mise.local.toml" then
+            return
+          end
+
+          -- ignore ~/.config/mise/ etc
+          while dir do
+            if vim.fs.basename(dir) == "mise" then
               return
             end
+
+            local parent = vim.fs.dirname(dir)
+            if parent == dir then
+              break
+            end
+            dir = parent
+          end
+
+          local root = vim.fs.root(bufnr, vim.lsp.config["tombi"].root_markers)
+          if root then
+            on_dir(root)
           end
         end,
       })
