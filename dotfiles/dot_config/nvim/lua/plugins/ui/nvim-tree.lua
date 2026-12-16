@@ -37,6 +37,24 @@ return {
 
     local opt = { noremap = true, silent = true }
 
-    vim.api.nvim_set_keymap("n", "<Leader>n", [[<Cmd>NvimTreeToggle<CR>]], opt)
+    local function overseer_panel_is_open()
+      for _, win in ipairs(vim.api.nvim_list_wins()) do
+        local bufnr = vim.api.nvim_win_get_buf(win)
+        if vim.bo[bufnr].filetype == "OverseerList" then
+          return true
+        end
+      end
+      return false
+    end
+
+    vim.keymap.set("n", "<leader>n", function()
+      if overseer_panel_is_open() then
+        require("overseer").close()
+        require("nvim-tree.api").tree.toggle()
+        require("overseer").open({ enter = false })
+      else
+        require("nvim-tree.api").tree.toggle()
+      end
+    end, opt)
   end,
 }
