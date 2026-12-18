@@ -30,6 +30,9 @@
       ]
     }
   ],
+  "ignoreDeps": [
+    "jactionlint"
+  ],
   "packageRules": [
     {
       "matchManagers": [
