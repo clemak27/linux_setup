@@ -89,9 +89,9 @@ return {
 
           local opt = { noremap = true, silent = true }
 
-          vim.api.nvim_set_keymap("n", "<Leader>t", [[<Cmd>OverseerToggle<CR>]], opt)
-          vim.api.nvim_set_keymap("n", "<Leader>tr", [[<Cmd>OverseerRun<CR>]], opt)
-          vim.api.nvim_set_keymap("n", "<Leader>tR", [[<Cmd>OverseerRestartLast<CR>]], opt)
+          vim.keymap.set("n", "<Leader>t", [[<Cmd>OverseerToggle<CR>]], opt)
+          vim.keymap.set("n", "<Leader>tr", [[<Cmd>OverseerRun<CR>]], opt)
+          vim.keymap.set("n", "<Leader>tR", [[<Cmd>OverseerRestartLast<CR>]], opt)
         end,
       },
       {
@@ -100,9 +100,9 @@ return {
           require("trouble").setup({})
           local opt = { noremap = true, silent = true }
 
-          vim.api.nvim_set_keymap("n", "<Leader>d", [[<Cmd>Trouble diagnostics toggle<CR>]], opt)
-          vim.api.nvim_set_keymap("n", "<Leader>s", [[<Cmd>Trouble lsp_document_symbols toggle<CR>]], opt)
-          vim.api.nvim_set_keymap("n", "<Leader>q", [[<Cmd>Trouble quickfix toggle<CR>]], opt)
+          vim.keymap.set("n", "<Leader>d", [[<Cmd>Trouble diagnostics toggle<CR>]], opt)
+          vim.keymap.set("n", "<Leader>s", [[<Cmd>Trouble lsp_document_symbols toggle<CR>]], opt)
+          vim.keymap.set("n", "<Leader>q", [[<Cmd>Trouble quickfix toggle<CR>]], opt)
         end,
       },
       {

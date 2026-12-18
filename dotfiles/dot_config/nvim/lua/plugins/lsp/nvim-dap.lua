@@ -86,18 +86,18 @@ return {
 
       -- telescope mappings
       require("telescope").load_extension("dap")
-      vim.api.nvim_set_keymap("n", "<Leader>i", [[<Cmd>Telescope dap commands<CR>]], opt)
-      vim.api.nvim_set_keymap("n", "<Leader>ic", [[<Cmd>Telescope dap configurations<CR>]], opt)
-      vim.api.nvim_set_keymap("n", "<Leader>ib", [[<Cmd>Telescope dap list_breakpoints<CR>]], opt)
-      vim.api.nvim_set_keymap("n", "<Leader>iv", [[<Cmd>Telescope dap variables<CR>]], opt)
-      vim.api.nvim_set_keymap("n", "<Leader>if", [[<Cmd>Telescope dap frames<CR>]], opt)
+      vim.keymap.set("n", "<Leader>i", [[<Cmd>Telescope dap commands<CR>]], opt)
+      vim.keymap.set("n", "<Leader>ic", [[<Cmd>Telescope dap configurations<CR>]], opt)
+      vim.keymap.set("n", "<Leader>ib", [[<Cmd>Telescope dap list_breakpoints<CR>]], opt)
+      vim.keymap.set("n", "<Leader>iv", [[<Cmd>Telescope dap variables<CR>]], opt)
+      vim.keymap.set("n", "<Leader>if", [[<Cmd>Telescope dap frames<CR>]], opt)
 
       -- dap mappings
-      vim.api.nvim_set_keymap("n", "<F5>", [[<Cmd>lua require'dap'.continue()<CR>]], opt)
-      vim.api.nvim_set_keymap("n", "<F6>", [[<Cmd>lua require'dap'.step_over()<CR>]], opt)
-      vim.api.nvim_set_keymap("n", "<F7>", [[<Cmd>lua require'dap'.step_into()<CR>]], opt)
-      vim.api.nvim_set_keymap("n", "<F8>", [[<Cmd>lua require'dap'.step_out()<CR>]], opt)
-      vim.api.nvim_set_keymap("n", "<F9>", [[<Cmd>lua require'dap'.toggle_breakpoint()<CR>]], opt)
+      vim.keymap.set("n", "<F5>", [[<Cmd>lua require'dap'.continue()<CR>]], opt)
+      vim.keymap.set("n", "<F6>", [[<Cmd>lua require'dap'.step_over()<CR>]], opt)
+      vim.keymap.set("n", "<F7>", [[<Cmd>lua require'dap'.step_into()<CR>]], opt)
+      vim.keymap.set("n", "<F8>", [[<Cmd>lua require'dap'.step_out()<CR>]], opt)
+      vim.keymap.set("n", "<F9>", [[<Cmd>lua require'dap'.toggle_breakpoint()<CR>]], opt)
     end,
   },
   "nvim-telescope/telescope-dap.nvim",

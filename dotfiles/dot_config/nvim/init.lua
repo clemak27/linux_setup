@@ -126,17 +126,17 @@ vim.cmd("packadd nvim.undotree")
 
 local function vim_map(keyMap, action)
   local opt = { noremap = false, silent = true }
-  vim.api.nvim_set_keymap("", keyMap, action, opt)
+  vim.keymap.set("", keyMap, action, opt)
 end
 
 local function vim_noremap(keyMap, action)
   local opt = { noremap = true, silent = true }
-  vim.api.nvim_set_keymap("", keyMap, action, opt)
+  vim.keymap.set("", keyMap, action, opt)
 end
 
 local function vim_nmap(keyMap, action)
   local opt = { noremap = false, silent = true }
-  vim.api.nvim_set_keymap("n", keyMap, action, opt)
+  vim.keymap.set("n", keyMap, action, opt)
 end
 
 -- Set mapleader to space

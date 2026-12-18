@@ -4,10 +4,10 @@ return {
     "inkarkat/vim-ReplaceWithRegister",
     config = function()
       local opt = { noremap = false, silent = true }
-      vim.api.nvim_set_keymap("n", "r", "<Plug>ReplaceWithRegisterOperator", opt)
-      vim.api.nvim_set_keymap("n", "rr", "<Plug>ReplaceWithRegisterLine", opt)
-      vim.api.nvim_set_keymap("n", "R", "r$", opt)
-      vim.api.nvim_set_keymap("x", "r", "<Plug>ReplaceWithRegisterVisual", opt)
+      vim.keymap.set("n", "r", "<Plug>ReplaceWithRegisterOperator", opt)
+      vim.keymap.set("n", "rr", "<Plug>ReplaceWithRegisterLine", opt)
+      vim.keymap.set("n", "R", "r$", opt)
+      vim.keymap.set("x", "r", "<Plug>ReplaceWithRegisterVisual", opt)
     end,
   },
   {
