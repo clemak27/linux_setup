@@ -191,14 +191,7 @@ return {
       vim.lsp.enable("jedi_language_server")
 
       -- this is not 100% correct, but this way jsonls doesn't complain about comments in json5 files
-      vim.api.nvim_create_augroup("json5_ft", { clear = true })
-      vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-        pattern = "*.json5",
-        group = "json5_ft",
-        callback = function()
-          vim.api.nvim_exec2("set filetype=jsonc", { output = false })
-        end,
-      })
+      vim.filetype.add({ extension = { json5 = "jsonc" } })
       vim.lsp.config("jsonls", { filetypes = { "json", "jsonc", "json5" } })
       vim.lsp.enable("jsonls")
 
