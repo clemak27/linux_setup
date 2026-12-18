@@ -8,7 +8,7 @@ return {
   require("plugins.ui.telescope"),
   require("plugins.ui.treesitter"),
 
-  "kyazdani42/nvim-web-devicons",
+  "nvim-tree/nvim-web-devicons",
   {
     "catgoose/nvim-colorizer.lua",
     config = function()
