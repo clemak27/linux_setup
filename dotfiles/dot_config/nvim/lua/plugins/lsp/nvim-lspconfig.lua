@@ -136,18 +136,6 @@ return {
         --   })
         -- end,
       },
-      {
-        "Aietes/esp32.nvim",
-        cond = function()
-          return vim.uv.fs_stat(vim.fn.getcwd() .. "/sdkconfig")
-        end,
-        config = function()
-          local esp32 = require("esp32")
-          vim.lsp.config("clangd", esp32.lsp_config())
-          vim.lsp.config("clangd", { filetypes = { "c" } })
-          vim.lsp.enable("clangd")
-        end,
-      },
     },
     config = function()
       vim.lsp.config("*", {

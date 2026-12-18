@@ -20,7 +20,6 @@ return {
           "java-test",
 
           -- other
-          "clangd",
           "codelldb",
           "openscad-lsp",
           "sonarlint-language-server",
