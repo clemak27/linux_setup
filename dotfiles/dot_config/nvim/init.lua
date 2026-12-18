@@ -47,57 +47,15 @@ vim.o.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:block-TermCursor"
 ----------------------------------------- autocmds -----------------------------------------
 
 -- filetypes
-vim.api.nvim_create_augroup("yaml_ft", { clear = true })
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  pattern = { "*.bu", ".yamllint" },
-  group = "yaml_ft",
-  callback = function()
-    vim.api.nvim_exec2("set filetype=yaml", { output = false })
-  end,
-})
-vim.api.nvim_create_augroup("json_ft", { clear = true })
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  pattern = { "*.ign", ".markdownlintrc" },
-  group = "json_ft",
-  callback = function()
-    vim.api.nvim_exec2("set filetype=json", { output = false })
-  end,
-})
-
-vim.api.nvim_create_augroup("tsconfig_ft", { clear = true })
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  pattern = "tsconfig.json",
-  group = "tsconfig_ft",
-  callback = function()
-    vim.api.nvim_exec2("set filetype=jsonc", { output = false })
-  end,
-})
-
-vim.api.nvim_create_augroup("todo_ft", { clear = true })
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  pattern = "todo.txt",
-  group = "todo_ft",
-  callback = function()
-    vim.api.nvim_exec2("set filetype=todotxt", { output = false })
-  end,
-})
-
-vim.api.nvim_create_augroup("hurl_ft", { clear = true })
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  pattern = "*.hurl",
-  group = "hurl_ft",
-  callback = function()
-    vim.api.nvim_exec2("set filetype=hurl", { output = false })
-  end,
-})
-
-vim.api.nvim_create_augroup("brewfile_ft", { clear = true })
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  pattern = "Brewfile",
-  group = "brewfile_ft",
-  callback = function()
-    vim.api.nvim_exec2("set filetype=ruby", { output = false })
-  end,
+vim.filetype.add({
+  pattern = {
+    ["%.markdownlintrc"] = "json",
+    ["%.yamllint"] = "yaml",
+    [".*%.hurl"] = "hurl",
+    ["[%.]Brewfile"] = "ruby",
+    ["dot_Brewfile"] = "ruby",
+    ["todo%.txt"] = "todotxt",
+  },
 })
 
 -- relative line numbers
