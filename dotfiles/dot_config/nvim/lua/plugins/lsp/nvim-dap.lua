@@ -4,7 +4,6 @@ return {
     "mfussenegger/nvim-dap",
     dependencies = {
       "leoluz/nvim-dap-go",
-      "mxsdev/nvim-dap-vscode-js",
       "igorlfs/nvim-dap-view",
     },
     ft = { "go", "java" }, -- rust is setup with rustaceanvim

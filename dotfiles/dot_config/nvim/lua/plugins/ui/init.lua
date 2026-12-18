@@ -41,7 +41,6 @@ return {
       })
     end,
   },
-  "stevearc/dressing.nvim",
   {
     "folke/snacks.nvim",
     priority = 1000,

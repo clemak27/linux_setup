@@ -1,7 +1,5 @@
 ------------------- core plugins -----------------------------------
 return {
-  "tpope/vim-repeat",
-  "tpope/vim-vinegar",
   {
     "inkarkat/vim-ReplaceWithRegister",
     config = function()
@@ -38,7 +36,6 @@ return {
       })
     end,
   },
-  "antoinemadec/FixCursorHold.nvim",
   {
     "rmagatti/auto-session",
     lazy = false,
