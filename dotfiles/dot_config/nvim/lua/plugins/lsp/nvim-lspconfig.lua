@@ -295,6 +295,7 @@ return {
           end
 
           -- ignore ~/.config/mise/ etc
+          local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
           while dir do
             if vim.fs.basename(dir) == "mise" then
               return
