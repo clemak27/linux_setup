@@ -13,7 +13,7 @@ return {
         end, { limit = 1, type = "file", path = jdtlsSource .. "/plugins" })[1]
 
         local osName = ""
-        if vim.loop.os_uname().sysname == "Darwin" then
+        if vim.uv.os_uname().sysname == "Darwin" then
           osName = "mac"
         else
           osName = "linux"
