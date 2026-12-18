@@ -20,6 +20,8 @@ jobs:
           persist-credentials: false
       - name: Install tools
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01  # v5.6.2
+        with:
+          min_version: 2026.12.11
       - name: Run arbitre
         run: arbitre
     timeout-minutes: 30
@@ -33,6 +35,8 @@ jobs:
           persist-credentials: false
       - name: Install tools
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01  # v5.6.2
+        with:
+          min_version: 2026.12.11
       - name: Run yamllint
         run: yamllint .
     timeout-minutes: 30
