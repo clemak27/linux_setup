@@ -28,8 +28,8 @@ return {
         callback = function(args)
           require("conform").format({
             bufnr = args.buf,
+            lsp_format = "fallback",
             timeout_ms = 1000,
-            lsp_fallback = true,
           })
         end,
       })

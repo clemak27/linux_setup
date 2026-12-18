@@ -14,8 +14,8 @@ return {
     vim.keymap.set("n", "gt", telescope.lsp_type_definitions, bufopts)
     vim.keymap.set("n", "gf", function()
       require("conform").format({
+        lsp_format = "fallback",
         timeout_ms = 500,
-        lsp_fallback = true,
       })
     end, bufopts)
     -- https://github.com/rmagatti/auto-session/issues/512
