@@ -84,14 +84,6 @@ return {
 
       local opt = { noremap = true, silent = true }
 
-      -- telescope mappings
-      require("telescope").load_extension("dap")
-      vim.keymap.set("n", "<Leader>i", [[<Cmd>Telescope dap commands<CR>]], opt)
-      vim.keymap.set("n", "<Leader>ic", [[<Cmd>Telescope dap configurations<CR>]], opt)
-      vim.keymap.set("n", "<Leader>ib", [[<Cmd>Telescope dap list_breakpoints<CR>]], opt)
-      vim.keymap.set("n", "<Leader>iv", [[<Cmd>Telescope dap variables<CR>]], opt)
-      vim.keymap.set("n", "<Leader>if", [[<Cmd>Telescope dap frames<CR>]], opt)
-
       -- dap mappings
       vim.keymap.set("n", "<F5>", [[<Cmd>lua require'dap'.continue()<CR>]], opt)
       vim.keymap.set("n", "<F6>", [[<Cmd>lua require'dap'.step_over()<CR>]], opt)
@@ -100,5 +92,4 @@ return {
       vim.keymap.set("n", "<F9>", [[<Cmd>lua require'dap'.toggle_breakpoint()<CR>]], opt)
     end,
   },
-  "nvim-telescope/telescope-dap.nvim",
 }
