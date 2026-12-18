@@ -23,7 +23,6 @@ vim.o.mat = 2
 vim.o.maxmempattern = 8192
 vim.o.mouse = "a"
 vim.o.number = true
-vim.o.ruler = true
 vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 vim.o.shiftwidth = 2
 vim.o.showmatch = true
