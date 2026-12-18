@@ -32,8 +32,6 @@ return {
         no_italic = false,
         integrations = {
           blink_cmp = true,
-          fidget = true,
-          gitgutter = true,
           gitsigns = true,
           lsp_trouble = true,
           markdown = true,
