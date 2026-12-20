@@ -12,7 +12,11 @@ return {
   },
   {
     "folke/ts-comments.nvim",
-    opts = {},
+    opts = {
+      lang = {
+        helm = "{{/* %s */}}",
+      },
+    },
     event = "VeryLazy",
   },
   {

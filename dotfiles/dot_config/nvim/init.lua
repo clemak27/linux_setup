@@ -46,6 +46,27 @@ vim.o.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:block-TermCursor"
 ----------------------------------------- autocmds -----------------------------------------
 
 -- filetypes
+local function helm_ft(path, _)
+  local base = vim.fs.basename(path)
+  -- helmfiles
+  if base:match("^helmfile.*%.ya?ml$") then
+    return "helm"
+  end
+  -- values.yaml
+  if base:match("^values.*%.yaml$") then
+    return "yaml.helm-values"
+  end
+  -- templates
+  local dir = vim.fs.dirname(path)
+  while dir and dir ~= "/" do
+    if vim.fs.basename(dir) == "templates" and vim.uv.fs_stat(vim.fs.dirname(dir) .. "/Chart.yaml") then
+      return "helm"
+    end
+    dir = vim.fs.dirname(dir)
+  end
+  return nil
+end
+
 vim.filetype.add({
   pattern = {
     ["%.markdownlintrc"] = "json",
@@ -54,6 +75,8 @@ vim.filetype.add({
     ["[%.]Brewfile"] = "ruby",
     ["dot_Brewfile"] = "ruby",
     ["todo%.txt"] = "todotxt",
+    [".*%.yaml"] = helm_ft,
+    [".*%.yml"] = helm_ft,
   },
 })
 

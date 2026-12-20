@@ -1,19 +1,5 @@
 return {
   {
-    "towolf/vim-helm",
-    ft = { "yaml", "helm" },
-    config = function()
-      vim.api.nvim_create_augroup("helm_filetype", { clear = true })
-      vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
-        pattern = "*/templates/*.yaml,*/templates/*.tpl,*.gotmpl,helmfile*.yaml",
-        group = "helm_filetype",
-        callback = function()
-          vim.lsp.handlers["textDocument/publishDiagnostics"] = function() end
-        end,
-      })
-    end,
-  },
-  {
     "gaoDean/autolist.nvim",
     ft = { "markdown" },
     config = function()
