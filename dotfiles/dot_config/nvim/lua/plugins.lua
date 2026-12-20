@@ -15,6 +15,7 @@ return {
     opts = {
       lang = {
         helm = "{{/* %s */}}",
+        ini = "# %s",
       },
     },
     event = "VeryLazy",
