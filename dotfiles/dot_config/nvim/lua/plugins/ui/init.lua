@@ -69,6 +69,16 @@ return {
           enabled = false,
         },
       },
+      picker = {
+        enabled = true,
+        win = {
+          input = {
+            keys = {
+              ["<Esc>"] = { "close", mode = { "n", "i" } },
+            },
+          },
+        },
+      },
       quickfile = {
         enabled = true,
       },
