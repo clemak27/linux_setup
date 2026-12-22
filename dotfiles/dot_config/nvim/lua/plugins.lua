@@ -6,7 +6,7 @@ return {
       local opt = { noremap = false, silent = true }
       vim.keymap.set("n", "r", "<Plug>ReplaceWithRegisterOperator", opt)
       vim.keymap.set("n", "rr", "<Plug>ReplaceWithRegisterLine", opt)
-      vim.keymap.set("n", "R", "r$", opt)
+      vim.keymap.set("n", "R", "<Plug>ReplaceWithRegisterOperator$", opt)
       vim.keymap.set("x", "r", "<Plug>ReplaceWithRegisterVisual", opt)
     end,
   },
