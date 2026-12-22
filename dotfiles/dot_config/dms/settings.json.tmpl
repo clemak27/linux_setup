@@ -354,7 +354,7 @@
       "trigger": "cb"
     }
   },
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 10,
   "blurBorderEnabled": true,
   "dockConfigs": [
@@ -375,6 +375,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -382,10 +383,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -461,7 +464,31 @@
       "w": 1,
       "h": 2,
       "col": 0,
-      "row": 1
+      "row": 1,
+      "instanceId": "sysmon-3",
+      "config": {
+        "layout": "bars",
+        "style": "icon",
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": false,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "id": "user",
@@ -478,11 +505,28 @@
       "row": 1
     },
     {
-      "id": "network",
+      "id": "sysmon",
       "w": 1,
       "h": 1,
       "col": 0,
-      "row": 3
+      "row": 3,
+      "instanceId": "network-6",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "net",
+            "vals": [
+              "down",
+              "up"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     }
   ],
   "mediaLyricsProviders": [
@@ -746,5 +790,7 @@
   "matugenSourceMode": "value",
   "matugenSeedColor": "#6f8396",
   "matugenContrast": 0,
-  "blurWallpaperOnOverview": false
+  "blurWallpaperOnOverview": false,
+  "motionDuration": 0,
+  "controlCenterColumns": 8
 }
