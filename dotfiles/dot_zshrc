@@ -146,6 +146,9 @@ fi
 if command -v hk &> /dev/null; then
   eval "$(hk completion zsh)"
 fi
+if command -v dust &> /dev/null; then
+  alias 'dust'='dust -r'
+fi
 
 ## git
 if command -v git &> /dev/null; then
