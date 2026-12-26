@@ -77,6 +77,7 @@ vim.filetype.add({
     ["todo%.txt"] = "todotxt",
     [".*%.yaml"] = helm_ft,
     [".*%.yml"] = helm_ft,
+    ["dot_zshrc"] = "zsh",
   },
 })
 
