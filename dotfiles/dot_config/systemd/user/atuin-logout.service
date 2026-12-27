@@ -1,0 +1,11 @@
+[Unit]
+Description=sync atuin before logout
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+StandardOutput=journal
+ExecStop=/var/home/linuxbrew/.linuxbrew/bin/atuin sync
+
+[Install]
+WantedBy=default.target
