@@ -110,15 +110,6 @@ if lsb_release -as | grep "Bazzite"; then
   fi
 
   if flatpak list | grep Flatseal &> /dev/null; then flatpak uninstall -y com.github.tchx84.Flatseal; fi
-
-elif [ "$HOSTNAME" = "newton" ]; then
-  # shit gpu
-  rpm-ostree install --idempotent xorg-x11-drv-nvidia akmod-nvidia
-  rpm-ostree kargs \
-    --append-if-missing=rd.driver.blacklist=nouveau,nova_core \
-    --append-if-missing=modprobe.blacklist=nouveau,nova_core \
-    --append-if-missing=nvidia-drm.modeset=1 \
-    --append-if-missing=initcall_blacklist=simpledrm_platform_driver_init
 fi
 
 ## homedir
