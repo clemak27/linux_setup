@@ -1,0 +1,6 @@
+# mise token github --oauth
+[settings.github]
+oauth_client_id = "Iv23lidkfHvyIZEPU2vE"
+oauth_copy_code = true
+oauth_cache_get = "fnox get GH_REFRESH_TOKEN"
+oauth_cache_set = "fnox set GH_REFRESH_TOKEN"

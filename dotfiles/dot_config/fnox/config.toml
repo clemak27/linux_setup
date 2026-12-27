@@ -1,0 +1,8 @@
+default_provider = "keychain"
+
+[providers.keychain]
+type = "keychain"
+service = "fnox"
+
+[secrets]
+GH_REFRESH_TOKEN= { provider = "keychain", value = "GH_REFRESH_TOKEN" }
