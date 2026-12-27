@@ -55,9 +55,9 @@ fi
 
 # atuin
 if command -v atuin &> /dev/null; then
-  eval "$(atuin init zsh --disable-up-arrow --disable-ai)"
+  eval "$(atuin init zsh --disable-up-arrow)"
   unset HISTFILE
-  fc -R =(atuin search --cmd-only --limit 500)
+  fc -R =(atuin search --cmd-only --limit 1000)
 else
   HISTSIZE="50000"
   SAVEHIST="25000"

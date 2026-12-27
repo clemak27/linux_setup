@@ -1,4 +1,4 @@
-auto_sync = false
+auto_sync = true
 update_check = false
 search_mode = "fuzzy"
 style = "full"
@@ -6,18 +6,34 @@ inline_height = 0
 invert = true
 show_numeric_shortcuts = false
 enter_accept = false
+sync_address = "https://atuin-sync.wallstreet30.cc"
+
+[daemon]
+enabled = true
+autostart = true
 
 [keys]
 scroll_exits = false
 exit_past_line_start = false
 accept_past_line_end = false
 
-[sync]
-records = true
+[mcp]
+feedback = false
 
-[daemon]
+[output]
+enabled = false
+
+[pty_proxy]
 enabled = true
-autostart = true
+
+[sync]
+mode = "full"
 
 [theme]
 name = "catppuccin-mocha"
+
+[threads]
+enabled = true
+
+[threads.resume]
+omp = "clanker --resume {id}"
