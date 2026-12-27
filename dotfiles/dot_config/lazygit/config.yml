@@ -6,6 +6,7 @@ git:
       command: delta --dark --paging=never
 gui:
   nerdFontsVersion: "3"
+  separateStagedAndUnstagedFiles: false
   theme:
     activeBorderColor:
       - "#fab387"
