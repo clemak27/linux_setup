@@ -4,3 +4,6 @@ REGISTRY_AUTH_FILE = "$HOME/.config/containers/auth.json"
 
 [settings.shims]
 exclude = ["uv"]
+
+[hooks]
+enter = "mise install --quiet"
