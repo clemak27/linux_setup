@@ -26,3 +26,7 @@
   type = "file"
   url = "https://raw.githubusercontent.com/sahaj-b/cursor-shaders/refs/heads/main/ghostty/cursor_warp.glsl"
   refreshPeriod = "168h"
+[".config/glow/catppuccin-mocha.json"]
+  type = "file"
+  url = "https://raw.githubusercontent.com/catppuccin/glamour/refs/heads/main/themes/catppuccin-mocha.json"
+  refreshPeriod = "168h"
